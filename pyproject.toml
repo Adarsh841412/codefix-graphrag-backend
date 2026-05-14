@@ -1,0 +1,16 @@
+name = "codefix-graphrag-backend"
+version = "0.1.0"
+description = "AI-powered GraphRAG backend for code fixing"
+requires-python = ">=3.11"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "python-dotenv"
+]
+
+[tool.fastapi]
+project_name = "CodeFix GraphRAG Backend"
+entrypoint = "app.main:app"
