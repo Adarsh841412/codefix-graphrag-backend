@@ -12,7 +12,7 @@ from app.schemas.auth import UserRegisterRequest
 import os 
 load_dotenv() 
 
-
+from app.models.project import Project
 app = FastAPI(
     title = settings.APP_NAME,
     description=os.getenv("APP_DESCRIPTION", "A backend for CodeFix GraphRAG"),
@@ -40,27 +40,9 @@ app.include_router(files_router)
 
 
 
+from app.core.security import get_current_user
 
-# @app.get("/create_user")
-# async def create_user(user:Annotated[UserRegisterRequest , Query(description="Enter user detail ")],db:Session=Depends(get_db)):
-#     from app.core.security import create_access_tokens
-#     print(type(user))
-#     u1 = User(username=user.username,email=user.email,hashed_password=user.hashed_password)
-#     db.add(u1)
-#     db.commit()
-#     return user 
-    
-
-
-# @app.get("/check_users")
-# async def get_user(db:Session=Depends(get_db)):
-    
-#     data = db.query(User).all()[0]
-#     user_data =  {
-#   "username": data.username,
-#   "email": data.email,
-#   "hashed_password": data.hashed_password
-# }
-#     print(create_access_tokens(user_data))
-#     return "all set "
-
+@app.get("/current_user/")
+async def get_user(current_user:str=Depends(get_current_user)):
+    return current_user 
+   
